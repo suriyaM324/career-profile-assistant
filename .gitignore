@@ -1,0 +1,13 @@
+# a specific file
+config.json
+
+# a whole folder
+project_env/
+data_ingestion/
+
+
+
+# common Python junk
+__pycache__/
+*.pyc
+.env
