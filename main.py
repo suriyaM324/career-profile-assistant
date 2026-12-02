@@ -16,7 +16,7 @@ import streamlit as st
 import rag_agent
 
 # ------------------------------------------------------------------ page setup
-st.set_page_config(page_title="DocChat", page_icon="📚", layout="centered")
+st.set_page_config(page_title="Suriya's Career Profile Assistant", page_icon="💼", layout="centered")
 
 st.markdown(
     """
@@ -77,10 +77,10 @@ div.stButton > button:hover {
 )
 
 EXAMPLES = [   # (button label, question sent to the agent)
-    ("📝 Summarize the document", "Summarize the document"),
-    ("🔑 Key points", "What are the key points mentioned?"),
-    ("📊 Tables & numbers", "Show any tables or numbers in the document"),
-    ("💻 Code examples", "Are there any code examples in the document?"),
+    ("📝 Introduce Suriya", "Give me a concise introduction to Suriya based on his resume."),
+    ("🔑 Skills & strengths", "What are Suriya's key skills and strengths?"),
+    ("💼 Career experience", "Tell me about Suriya's work experience and key responsibilities."),
+    ("🚀 Projects & achievements", "What projects has Suriya worked on, and what did he achieve?"),
 ]
 
 
@@ -134,12 +134,12 @@ with st.sidebar:
     st.caption(f"**Collection:** `{rag_agent.COLLECTION}`")
     st.divider()
     st.button("➕ New chat", on_click=new_chat, use_container_width=True)
-    st.caption("Answers come only from your documents and include numbered citations.")
+    st.caption("Answers help others learn about Suriya and include numbered resume citations.")
 
 # ------------------------------------------------------------------ header
 st.markdown(
-    "<div class='hero'><h1>📚 DocChat</h1>"
-    "<p>Ask questions about your documents and get answers with sources.</p></div>",
+    "<div class='hero'><h1>💼 Suriya's Career Profile Assistant</h1>"
+    "<p>Helping interviewers and others learn about Suriya's experience, skills, projects, and career background.</p></div>",
     unsafe_allow_html=True,
 )
 
@@ -157,7 +157,7 @@ for m in st.session_state.messages:
         render_sources(m.get("sources"))
 
 # ------------------------------------------------------------------ input loop (runs on every message)
-prompt = st.chat_input("Ask something about your documents…")
+prompt = st.chat_input("Ask about Suriya's career…")
 if st.session_state.pending:
     prompt, st.session_state.pending = st.session_state.pending, None
 

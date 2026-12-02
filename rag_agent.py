@@ -33,7 +33,7 @@ from langgraph.graph.message import add_messages
 from qdrant_client import QdrantClient
 load_dotenv()
 # ------------------------------------------------------------------ settings
-COLLECTION = "doc_info"
+COLLECTION = "info_data"
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"          # must be the model used at ingest time (384 dims)
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")   # check console.groq.com/docs/models
 TOP_K = 6

@@ -1,11 +1,11 @@
-# DocChat RAG Application
+# Suriya's Career Profile Assistant
 
-DocChat is a Streamlit-based document question-answering application. It retrieves relevant passages from a Qdrant collection, uses Groq through LangGraph, and returns answers with numbered source citations.
+Suriya's Career Profile Assistant is a Streamlit-based app that helps interviewers and others learn about Suriya's career. It retrieves relevant passages from Suriya's resume in a Qdrant collection, uses Groq through LangGraph, and returns answers with numbered source citations.
 
 ## Features
 
 - Chat interface with conversation memory
-- Structure-aware PDF and text chunking
+- Structure-aware, section-based chunking that preserves heading context and metadata while splitting oversized content to fit token limits
 - Vector retrieval with FastEmbed
 - Qdrant document storage
 - LangGraph query rewriting and retrieval grading
@@ -88,7 +88,8 @@ python -c "from data_ingestion.qdrant_ingest import ingest_pdf; print(ingest_pdf
 The ingestion module:
 
 - Extracts PDF content
-- Creates structure-aware chunks
+- Groups content by document structure (headings, paragraphs, lists, and tables) and includes heading context in each chunk
+- Splits oversized content to fit token limits while keeping section boundaries and metadata
 - Attaches page and section metadata
 - Creates the Qdrant collection when needed
 - Replaces existing chunks from the same source file
